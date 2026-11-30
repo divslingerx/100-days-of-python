@@ -44,15 +44,17 @@ def check_resources(order):
     return True
 
 
-def process_coins():
-    print("Please insert coins.")
+def process_coins(cost):
+    print(f"That's ${cost:.2f}. Please insert coins.")
     total = 0
     for coin, value in coins.items():
         count = input(f"How many {coin}? ")
         while not count.isdigit():
             count = input(f"Please enter a whole number. How many {coin}? ")
-        total += int(count) * value
-    return round(total, 2)
+        total = round(total + int(count) * value, 2)
+        if total >= cost:
+            break
+    return total
 
 
 def process_transaction(order, total):
@@ -89,7 +91,7 @@ def coffee_machine():
         if not check_resources(order):
             continue
 
-        total = process_coins()
+        total = process_coins(prices[order])
         process_transaction(order, total)
 
 coffee_machine()
